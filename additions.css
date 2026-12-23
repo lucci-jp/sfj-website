@@ -26,7 +26,7 @@
 .projects__cycle{margin-top:40px;padding:22px 26px;background:var(--navy);color:#ffffffc7;font-size:14px;line-height:1.9}
 .projects__cycle b{color:#fff;margin-right:12px}
 /* organization */
-.org{grid-column:1/-1;margin:24px 0 0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #ffffff33}
+.org{grid-column:1/-1;margin:24px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #ffffff33}
 .org>div{padding:20px 18px 0 0}
 .org dt{color:#ffb347;font-size:11px;font-weight:800;letter-spacing:.16em}
 .org dd{margin:8px 0 0;font-size:14px;line-height:1.7;color:#fff}
@@ -108,9 +108,19 @@
 @media (max-width:900px){.hero__lead br.pc{display:none}}
 
 /* v5 */
+.projects .projects__list.projects__list--three{grid-template-columns:repeat(3,1fr)}
+.projects .projects__list.projects__list--three article{border-top:0;border-left:1px solid var(--line);padding-left:28px}
+.projects .projects__list.projects__list--three article:first-child{border-left:0;padding-left:0}
+@media (max-width:900px){.projects .projects__list.projects__list--three{grid-template-columns:1fr}.projects .projects__list.projects__list--three article,.projects .projects__list.projects__list--three article:first-child{border-left:0;padding-left:0;border-top:1px solid var(--line)}.projects .projects__list.projects__list--three article:first-child{border-top:0}}
 .simple__loop{margin-top:28px;display:flex;align-items:center;justify-content:center;gap:12px;color:var(--orange);font-size:13px;font-weight:700;letter-spacing:.08em;text-align:center}
 .simple__loop span{font-size:22px;line-height:1}
 .eco--compact{margin:0 0 56px}
 .eco--compact .eco__node{min-height:0}
 .simple__group--gap{margin-top:56px}
 .projects .projects__list + .simple__group{margin-top:56px}
+
+/* 特商法リンク */
+footer{grid-template-columns:1fr auto auto auto}
+footer>p.footer__legal a{color:#ffffffb3;text-decoration:underline;text-decoration-color:#ff6408;text-underline-offset:4px}
+footer>p.footer__legal a:hover{color:#fff}
+@media (max-width:900px){footer{grid-template-columns:1fr}}
