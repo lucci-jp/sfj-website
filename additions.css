@@ -249,6 +249,19 @@ html{background:#fffefb}
 .so__grid dd strong,.bridge__h,.proj-link__t{font-size:clamp(17px,1.5vw,21px)}
 .hubrole__hub b{font-size:22px}
 .section-number{font-size:40px}
+.hubrole__entry{margin-top:16px;padding-top:16px;border-top:1px solid #ff640833}
+.hubrole__items .hubrole__entry-h{margin-top:0;color:var(--navy);font-weight:700;font-size:14px}
+.hubrole__items .hubrole__entry p:not(.hubrole__entry-h){margin-top:6px;font-size:13px}
+/* 役割の図と、入口・取り組みの案内を切り離す */
+.bridge{margin-top:72px;border:0;border-left:4px solid var(--orange);background:#fff7ed;padding:28px 32px;position:relative}
+.bridge::before{content:"";position:absolute;left:-4px;right:0;top:-36px;border-top:1px dashed var(--line)}
+.bridge__label{color:var(--orange);font-size:11px;font-weight:800;letter-spacing:.2em;margin-bottom:8px}
+.proj-link{margin-top:28px;border:0;border-top:1px solid var(--line);padding:24px 0 0;background:none}
+@media (max-width:900px){
+ .bridge{margin-top:64px;padding:24px 22px}
+ .bridge::before{top:-32px}
+ .proj-link{padding-top:20px}
+}
 @media (max-width:900px){.hero h1{font-size:clamp(28px,7.4vw,36px)}}
 @media (max-width:520px){.section-heading h2{font-size:clamp(23px,6.4vw,28px)}.contact__mail{font-size:clamp(18px,5vw,22px)}}
 
