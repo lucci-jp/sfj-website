@@ -124,3 +124,131 @@ footer{grid-template-columns:1fr auto auto auto}
 footer>p.footer__legal a{color:#ffffffb3;text-decoration:underline;text-decoration-color:#ff6408;text-underline-offset:4px}
 footer>p.footer__legal a:hover{color:#fff}
 @media (max-width:900px){footer{grid-template-columns:1fr}}
+
+/* ===== v10 (2026-12-25) ===== */
+/* 固定ヘッダー：safe area まで不透明で塗り、上の隙間も同色で隠す */
+html{background:#fffefb}
+.site-header{background:#fffefb;-webkit-backdrop-filter:none;backdrop-filter:none;padding-top:calc(12px + env(safe-area-inset-top))}
+.site-header::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100vh;background:#fffefb}
+.header-cta{background:var(--orange);color:#fff;font-size:11px;font-weight:800;letter-spacing:.12em;padding:10px 18px;border-radius:999px;white-space:nowrap;transition:background .25s}
+.header-cta:hover{background:#e65400}
+@media (max-width:900px){.site-header nav{display:none}.header-cta{padding:9px 14px;font-size:10px}}
+/* ボタン */
+.hero__actions{display:flex;flex-wrap:wrap;align-items:center;gap:20px 36px;margin-top:44px}
+.hero__actions .text-link{margin-top:0}
+.btn{display:inline-flex;align-items:center;gap:14px;font-weight:800;letter-spacing:.1em;font-size:13px;padding:16px 26px;border-radius:999px;transition:background .25s,transform .25s}
+.btn--primary{background:var(--orange);color:#fff}
+.btn--primary:hover{background:#e65400;transform:translateY(-1px)}
+.btn--large{font-size:15px;padding:20px 34px}
+/* 01 ビジョン：番号なしの行 */
+.section-heading--single{grid-template-columns:1fr}
+.value-row--text{grid-template-columns:minmax(200px,.6fr) minmax(280px,1.4fr)}
+.value-row--text>p{font-size:15px;color:var(--navy)}
+@media (max-width:900px){.value-row--text{grid-template-columns:1fr;gap:10px}.value-row--text>p{grid-column:auto}}
+/* 02 役割：入口の強調 */
+.value-row--key{background:#fff7ed}
+.badge{display:inline-block;margin-left:12px;padding:3px 10px;border-radius:999px;background:var(--orange);color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em;vertical-align:middle}
+.bridge,.proj-link{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px;margin-top:40px;padding:28px 32px;border:1px solid var(--line)}
+.bridge{border-color:var(--orange);background:#fff7ed}
+.bridge .text-link,.proj-link .text-link{margin-top:0}
+.bridge__h,.proj-link__t{font-family:var(--font-sfj);font-size:clamp(18px,1.8vw,24px);font-weight:700;margin-bottom:6px}
+.bridge p:not(.bridge__h),.proj-link p:not(.proj-link__t){color:var(--muted);font-size:14px;line-height:1.9;max-width:640px}
+.proj-link{margin-top:20px}
+/* 03 セカンドオピニオン */
+.so{padding:104px clamp(32px,8vw,120px) 80px;border-top:1px solid var(--line)}
+.so__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--navy)}
+.so__grid>div{padding:28px 28px 28px 0;border-bottom:1px solid var(--line)}
+.so__grid>div:nth-child(even){padding-left:28px;border-left:1px solid var(--line)}
+.so__grid dt{color:var(--orange);font-size:12px;font-weight:800;letter-spacing:.14em;margin-bottom:10px}
+.so__grid dd strong{display:block;font-family:var(--font-sfj);font-size:clamp(18px,1.8vw,24px);font-weight:700;margin-bottom:8px}
+.so__grid dd span{color:var(--muted);font-size:14px;line-height:1.9}
+.so__flow-h{margin:56px 0 16px;color:var(--orange);font-size:12px;font-weight:800;letter-spacing:.14em}
+.so__flow{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0}
+.so__flow li{background:#fff7ed;padding:22px 20px;display:flex;flex-direction:column;gap:6px}
+.so__step{font-family:var(--font-sfj);color:var(--orange);font-weight:700;font-size:14px}
+.so__flow b{font-size:16px}
+.so__flow li>span:last-child{color:var(--muted);font-size:13px;line-height:1.8}
+.so__cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:48px}
+.so__tel a{font-weight:700;border-bottom:1px solid var(--line)}
+.so__legal{margin-top:28px;color:var(--muted);font-size:13px;line-height:1.9}
+.so__legal a{text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:4px}
+@media (max-width:900px){
+ .so{padding:88px 24px 64px}
+ .so__grid{grid-template-columns:1fr}
+ .so__grid>div,.so__grid>div:nth-child(even){padding:24px 0;border-left:0}
+ .so__flow{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){.so__flow{grid-template-columns:1fr}}
+/* お問い合わせ：2つ目の窓口 */
+.contact__mail--2{margin-top:0;border-top:0}
+.back__h{margin-bottom:8px}
+/* 下層ページのヒーロー */
+.hero--sub{min-height:72svh}
+/* 02 役割：中心にSFJ（媒体・Catalyst） */
+.hubrole{display:flex;flex-direction:column;align-items:center}
+.hubrole__hub{position:relative;width:220px;height:220px;border-radius:50%;border:2px solid var(--orange);background:#fff7ed;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center}
+.hubrole__hub img{width:56px;height:56px;margin-bottom:6px}
+.hubrole__hub b{font-family:var(--font-sfj);font-size:26px;font-weight:700;line-height:1.1}
+.hubrole__hub span{font-size:13px;font-weight:700}
+.hubrole__hub em{font-style:normal;color:var(--orange);font-size:11px;font-weight:800;letter-spacing:.2em;margin-top:4px}
+.hubrole__hub::after{content:"";position:absolute;top:100%;left:50%;width:1px;height:40px;background:var(--orange)}
+.hubrole__items{list-style:none;padding:40px 0 0;margin:40px 0 0;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;position:relative}
+.hubrole__items::before{content:"";position:absolute;top:0;left:16.66%;right:16.66%;height:1px;background:var(--orange)}
+.hubrole__items>li{position:relative;border:1px solid var(--line);background:#fffefb;padding:26px 24px}
+.hubrole__items>li::before{content:"";position:absolute;bottom:100%;left:50%;width:1px;height:40px;background:var(--orange)}
+.hubrole__items>li.is-key{border-color:var(--orange);background:#fff7ed}
+.hubrole__num{display:block;font-family:var(--font-sfj);color:var(--orange);font-weight:700;font-size:14px;margin-bottom:10px}
+.hubrole__items strong{color:var(--orange);font-size:12px;letter-spacing:.08em}
+.hubrole__items .badge{margin-left:10px}
+.hubrole__items p{color:var(--muted);font-size:14px;line-height:1.9;margin-top:12px}
+.hubrole__items .hubrole__head{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);color:var(--orange);font-size:11px;font-weight:800;letter-spacing:.1em}
+.hubrole__items .hubrole__link{margin-top:16px}
+/* 04 テクノロジー */
+.tech{border-top:1px solid var(--navy)}
+.tech__row{display:grid;grid-template-columns:100px minmax(240px,.9fr) minmax(300px,1.3fr);gap:32px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line)}
+.tech__title strong{color:var(--orange);font-size:13px;letter-spacing:.06em}
+.tech__row ul{list-style:none;padding:0 0 0 28px;margin:0;border-left:1px solid var(--line);display:grid;gap:6px}
+.tech__row li{position:relative;padding-left:16px;font-size:14px;line-height:1.7}
+.tech__row li::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.tech__flow-h{margin:56px 0 16px;text-align:center;font-family:var(--font-sfj);font-size:clamp(20px,2.2vw,30px);font-weight:700}
+.tech__flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tech__flow li{position:relative;border:1.5px solid var(--navy);border-radius:10px;padding:18px 12px;text-align:center;display:flex;flex-direction:column;gap:2px}
+.tech__flow li:not(:last-child)::after{content:"›";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--orange);font-size:22px;font-weight:700;line-height:1}
+.tech__flow b{font-size:18px;letter-spacing:.2em}
+.tech__flow span{color:var(--muted);font-size:12px}
+@media (max-width:900px){
+ .tech__row{grid-template-columns:58px 1fr;gap:12px 18px;padding:26px 0}
+ .tech__row ul{grid-column:2/3;padding-left:0;border-left:0}
+ .tech__flow{grid-template-columns:1fr 1fr}
+ .tech__flow li:nth-child(2)::after{display:none}
+}
+.hubrole__list{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-direction:column;gap:6px}
+.hubrole__list li{position:relative;padding-left:16px;font-size:13px;font-weight:600;line-height:1.6;border:0;background:none}
+.hubrole__list li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.hubrole__items .hubrole__flow{margin-top:14px;color:var(--navy);font-size:12px;font-weight:800;letter-spacing:.06em}
+.hubrole__items .hubrole__note{margin-top:4px;font-size:12px}
+@media (max-width:900px){
+ .hubrole__hub{width:190px;height:190px}
+ .hubrole__items{grid-template-columns:1fr;padding-top:0;margin-top:40px;gap:28px}
+ .hubrole__items::before{display:none}
+ .hubrole__items>li::before{height:28px}
+ .hubrole__items>li:first-child::before{height:40px}
+}
+@media (max-width:520px){.section-heading h2{font-size:clamp(26px,7.6vw,34px)}}
+/* 見出しサイズを全体に抑える（2026-12-25） */
+.hero h1{font-size:clamp(32px,3.6vw,52px)}
+.section-heading h2,.japan h2{font-size:clamp(28px,3vw,44px)}
+.contact h2,.back__h{font-size:clamp(28px,3.2vw,44px)}
+.contact__mail{font-size:clamp(20px,2.6vw,32px);margin-top:48px;padding:20px 0}
+.contact__mail--2{margin-top:0}
+.representative h2{font-size:clamp(22px,2.2vw,30px)}
+.representative__name{font-size:clamp(24px,2.4vw,32px)}
+.value-row__title h3{font-size:clamp(18px,1.6vw,22px)}
+.simple__h3{font-size:clamp(17px,1.5vw,21px)}
+.projects__list h3{font-size:clamp(19px,1.8vw,24px)}
+.so__grid dd strong,.bridge__h,.proj-link__t{font-size:clamp(17px,1.5vw,21px)}
+.hubrole__hub b{font-size:22px}
+.section-number{font-size:40px}
+@media (max-width:900px){.hero h1{font-size:clamp(28px,7.4vw,36px)}}
+@media (max-width:520px){.section-heading h2{font-size:clamp(23px,6.4vw,28px)}.contact__mail{font-size:clamp(18px,5vw,22px)}}
+
